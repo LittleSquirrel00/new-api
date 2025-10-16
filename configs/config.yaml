@@ -1,0 +1,78 @@
+# New API Configuration File
+
+# Server configuration
+server:
+  port: 3000
+  mode: release  # debug, release, test
+  read_timeout: 30
+  write_timeout: 30
+  idle_timeout: 120
+  enable_pprof: false
+  pprof_port: 8005
+
+# Database configuration
+database:
+  type: sqlite  # mysql, postgresql, sqlite
+  dsn: "local"  # For SQLite, use "local" or file path
+  # dsn: "user:password@tcp(localhost:3306)/database?charset=utf8mb4&parseTime=True&loc=Local"  # MySQL
+  # dsn: "host=localhost user=postgres password=password dbname=newapi port=5432 sslmode=disable"  # PostgreSQL
+  log_dsn: ""  # Optional separate database for logs
+  max_idle_conns: 100
+  max_open_conns: 1000
+  max_lifetime: 60  # seconds
+  enable_debug: false
+
+# Redis configuration
+redis:
+  enabled: false
+  addr: "localhost:6379"
+  password: ""
+  db: 0
+  pool_size: 10
+  min_idle_conns: 5
+  max_retries: 3
+
+# Etcd configuration (for service discovery)
+etcd:
+  enabled: false
+  endpoints:
+    - "localhost:2379"
+  username: ""
+  password: ""
+  timeout: 5  # seconds
+  namespace: "new-api"
+
+# Logging configuration
+log:
+  level: info  # debug, info, warn, error
+  format: json  # json, console
+  output: stdout  # stdout, file, both
+  filename: "logs/app.log"
+  max_size: 100  # MB
+  max_age: 30    # days
+  max_backups: 10
+  compress: true
+
+# Metrics configuration
+metrics:
+  enabled: true
+  port: 9090
+  path: "/metrics"
+  enable_pprof: false
+
+# Task queue configuration
+queue:
+  enabled: false
+  redis: "localhost:6379"
+  concurrency: 10
+
+# Authentication configuration
+auth:
+  session_secret: "your-session-secret-key"
+  crypto_secret: "your-crypto-secret-key"
+  jwt_secret: "your-jwt-secret-key"
+  token_expiry: 3600  # seconds
+
+# Deployment configuration
+deployment:
+  mode: full  # core, full

@@ -1,0 +1,60 @@
+# New API Core Mode Configuration File
+# Minimal deployment with core business functions only
+
+# Server configuration
+server:
+  port: 3000
+  mode: release
+  read_timeout: 30
+  write_timeout: 30
+  idle_timeout: 120
+  enable_pprof: false
+  pprof_port: 8005
+
+# Database configuration
+database:
+  type: sqlite
+  dsn: "local"
+  log_dsn: ""
+  max_idle_conns: 50
+  max_open_conns: 100
+  max_lifetime: 60
+  enable_debug: false
+
+# Redis configuration (disabled in core mode)
+redis:
+  enabled: false
+
+# Etcd configuration (disabled in core mode)
+etcd:
+  enabled: false
+
+# Logging configuration
+log:
+  level: info
+  format: json
+  output: stdout
+  filename: "logs/app.log"
+  max_size: 50
+  max_age: 7
+  max_backups: 3
+  compress: true
+
+# Metrics configuration (disabled in core mode)
+metrics:
+  enabled: false
+
+# Task queue configuration (disabled in core mode)
+queue:
+  enabled: false
+
+# Authentication configuration
+auth:
+  session_secret: "your-session-secret-key"
+  crypto_secret: "your-crypto-secret-key"
+  jwt_secret: "your-jwt-secret-key"
+  token_expiry: 3600
+
+# Deployment configuration
+deployment:
+  mode: core
